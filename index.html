@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valmeehidasan G, UI/UX Designer</title>
+<meta name="claude:search" content="Personal portfolio of Valmeehidasan G, an aspiring UI/UX designer. Shows about, education, skills, projects, internships, certifications, resume and contact. Styled like a design canvas, with a switch to view the page as a wireframe.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --paper:#f5f6fb; --card:#ffffff; --ink:#141b34; --soft:#4b5474; --line:#d9ddee;
+  --blue:#2b3fe0; --sun:#ffc23d; --mint:#bfeedd; --on-blue:#ffffff;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+}
+/* Wireframe view: same layout, stripped to structure */
+body.wire{--paper:#f2f2f2;--card:#f2f2f2;--ink:#333;--soft:#555;--line:#999;--blue:#555;--sun:#ddd;--mint:#ddd;--on-blue:#fff}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.65 var(--body);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:28px}
+h3{font-size:1.3rem;font-weight:600;margin-bottom:6px}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:80px 0}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:26px}
+.wire .panel,.wire header,.wire .btn,.wire .chip{border-style:dashed;border-color:#777}
+.btn{display:inline-block;font:700 1rem var(--body);padding:12px 22px;border-radius:8px;border:2px solid var(--blue);
+  background:var(--blue);color:var(--on-blue);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--blue)}
+
+/* ---------- Navigation ---------- */
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1.5px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.logo{font:800 1.25rem var(--display);color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none}
+nav a{display:block;padding:7px 9px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:.93rem;font-weight:500}
+nav a:hover,nav a.on{background:var(--mint);color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.toggle,.menu{font:700 .88rem var(--body);background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer}
+.toggle[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.menu{display:none}
+@media(max-width:1020px){
+  .menu{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1.5px solid var(--line);padding:10px 22px}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+}
+
+/* ---------- Home ---------- */
+#home{padding-top:64px}
+.hero{display:grid;grid-template-columns:1.35fr .9fr;gap:52px;align-items:center}
+.frame{position:relative;border:2px solid var(--blue);padding:18px 16px;margin-bottom:30px;animation:select .9s ease-out both}
+.frame i{position:absolute;width:11px;height:11px;background:var(--card);border:2px solid var(--blue)}
+.frame i:nth-of-type(1){left:-6px;top:-6px}.frame i:nth-of-type(2){right:-6px;top:-6px}
+.frame i:nth-of-type(3){left:-6px;bottom:-6px}.frame i:nth-of-type(4){right:-6px;bottom:-6px}
+h1{font-size:clamp(1.8rem,4.4vw,3.5rem);font-weight:800;overflow-wrap:anywhere}
+.tag{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);white-space:nowrap;background:var(--blue);color:var(--on-blue);font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:4px}
+@keyframes select{from{border-color:transparent;transform:scale(1.04)}}
+.lead{font-size:1.2rem;color:var(--soft);max-width:34em;margin-bottom:26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.portrait{position:relative;max-width:360px;justify-self:center;width:100%}
+.portrait .shot{background:#fff;border:1.5px solid var(--line);border-radius:180px 180px 14px 14px;overflow:hidden;aspect-ratio:4/5}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.wire .shot{background:linear-gradient(to top right,transparent 49.6%,#999 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,#999 50%,transparent 50.4%),#e6e6e6;border-style:dashed}
+.wire .shot img{visibility:hidden}
+.note{position:absolute;padding:8px 14px;font-weight:700;background:var(--sun);color:#141b34;box-shadow:0 6px 14px #141b3433;cursor:grab;user-select:none;touch-action:none}
+.note.a{left:-14px;top:22%;rotate:-5deg}
+.note.b{right:-10px;bottom:12%;rotate:4deg;background:var(--mint)}
+
+/* ---------- About, education ---------- */
+.two{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px;max-width:36em}
+.quote{font:600 1.45rem/1.3 var(--display);border-left:5px solid var(--sun);padding-left:18px}
+.timeline{list-style:none;border-left:2px solid var(--blue);margin-left:8px}
+.timeline li{position:relative;padding:0 0 30px 28px}
+.timeline li::before{content:'';position:absolute;left:-8px;top:6px;width:10px;height:10px;background:var(--card);border:2px solid var(--blue)}
+.timeline p{color:var(--soft)}
+
+/* ---------- Skills ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:10px 18px;font-weight:700;transition:opacity .2s,transform .2s}
+.chip[data-g=ux]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.chip:hover{transform:rotate(-2deg)}
+.chip.dim{opacity:.22}
+.hint{margin-top:18px;color:var(--soft);font-size:.95rem}
+
+/* ---------- Projects, experience, achievements ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.mock{height:190px;border-radius:8px;background:var(--mint);display:grid;place-items:center;margin-bottom:18px}
+.mock svg{width:70%;height:80%;color:#141b34}
+.certs{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 30px}
+.certs li{padding:14px 0;border-bottom:1.5px solid var(--line);font-weight:500}
+
+/* ---------- Resume, contact ---------- */
+.cv{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:36px;align-items:start}
+.cv img{width:100%;border:1.5px solid var(--line);background:#fff;box-shadow:0 14px 34px #141b341f}
+.wire .cv img{filter:grayscale(1)}
+#contact{background:var(--ink);color:var(--card);margin-top:40px}
+#contact a{color:var(--card)}
+.reach{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+.reach div{border:1.5px solid #ffffff55;border-radius:10px;padding:16px 20px;overflow-wrap:anywhere}
+.wire #contact{background:#333}
+.copy{margin-top:8px;display:block;font:700 .85rem var(--body);background:var(--sun);color:#141b34;border:0;border-radius:5px;padding:5px 12px;cursor:pointer}
+footer{margin-top:44px;font-size:.9rem;opacity:.75}
+@media(max-width:820px){
+  .hero,.two,.cv{grid-template-columns:1fr}
+  section{padding:56px 0}
+  h1{font-size:min(3.5rem,8.2vw)}
+  .portrait{max-width:290px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">Valmeehi</a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li><li><a href="#resume">Resume</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="toggle" id="wire" aria-pressed="false">Wireframe view</button>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <div class="frame">
+        <i></i><i></i><i></i><i></i>
+        <h1>Valmeehidasan&nbsp;G</h1>
+        <span class="tag">Aspiring UI/UX Designer</span>
+      </div>
+      <p class="lead">I design and build with the user in mind, bringing together computer science, front-end basics and a journalism background.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn alt" href="resume.pdf" download="Valmeehidasan-G-Resume.pdf" data-resume>Download resume</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="shot"><img src="photo.jpg" alt="Portrait of Valmeehidasan G" width="640" height="800"></div>
+      <span class="note a">Figma learner</span>
+      <span class="note b">Users first</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="two">
+      <div class="prose">
+        <p>Hi! I'm an aspiring UI/UX Designer passionate about creating modern, creative and user-friendly digital experiences.</p>
+        <p>I enjoy exploring creative ideas, designing attractive interfaces and understanding how users interact with digital products. I am currently developing my skills in UI/UX design, Figma, wireframing, prototyping and user research.</p>
+        <p>My goal is to become a professional UI/UX Designer within the next 2–3 years by continuously learning new design trends, improving my creativity and working on real-world projects.</p>
+      </div>
+      <p class="quote">Great design is not just about appearance. It's about creating meaningful experiences for users.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ol class="timeline">
+      <li><h3>B.Sc Computer Science</h3><p>Dr. R. K. Shunmugam Arts and Science College<br>Completed 2026 with 80%</p></li>
+      <li><h3>Class XII</h3><p>Tamil Nadu Board<br>Completed 2021 with 71.9%</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="filters" role="group" aria-label="Highlight skills">
+      <button class="toggle" data-f="all" aria-pressed="true">All</button>
+      <button class="toggle" data-f="ux" aria-pressed="false">UI/UX</button>
+      <button class="toggle" data-f="media" aria-pressed="false">Design and media</button>
+      <button class="toggle" data-f="code" aria-pressed="false">Code and data</button>
+    </div>
+    <div class="chips" id="chips">
+      <span class="chip" data-g="ux">UI/UX design</span><span class="chip" data-g="ux">Figma</span><span class="chip" data-g="ux">Wireframing</span><span class="chip" data-g="ux">Prototyping</span><span class="chip" data-g="ux">User research</span>
+      <span class="chip" data-g="media">Canva</span><span class="chip" data-g="media">Video editing</span><span class="chip" data-g="media">Digital media production and AI</span><span class="chip" data-g="media">Movement journalism</span>
+      <span class="chip" data-g="code">HTML</span><span class="chip" data-g="code">CSS</span><span class="chip" data-g="code">Python</span><span class="chip" data-g="code">Pandas</span><span class="chip" data-g="code">NumPy</span><span class="chip" data-g="code">Matplotlib</span><span class="chip" data-g="code">Jupyter Notebook</span><span class="chip" data-g="code">MS Office</span>
+    </div>
+    <p class="hint">The blue skills are the ones I am developing now. I speak English and Tamil.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="panel">
+        <div class="mock"><svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="10" y="8" width="140" height="84" rx="6"/><path d="M10 24h140M22 38h60M22 48h44"/><rect x="22" y="60" width="34" height="14" rx="3"/><rect x="96" y="36" width="42" height="42"/><path d="M96 78l18-22 12 12 12-10"/></svg></div>
+        <h3>Interactive websites</h3>
+        <p>Simple interactive websites that I have built.</p>
+      </article>
+      <article class="panel">
+        <div class="mock"><svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="52" y="4" width="56" height="92" rx="8"/><rect x="60" y="13" width="40" height="18"/><path d="M62 45h8M76 45h8M90 45h8M62 60h8M76 60h8M90 60h8M62 75h8M76 75h8M90 75h8" stroke-width="7"/></svg></div>
+        <h3>Calculator app</h3>
+        <p>A calculator application that I have built.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="grid">
+      <article class="panel"><h3>IBM</h3><p><strong>Data analytics internship</strong><br>October to November 2025</p><p>Worked with Python-based data tools.</p></article>
+      <article class="panel"><h3>Chennai Institute of Journalism</h3><p><strong>Internship</strong><br>Chennai</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2>Achievements</h2>
+    <ul class="certs">
+      <li>Journalism course</li><li>Front-end developer course</li><li>Movement Journalism certificate</li><li>Data Fundamentals certificate</li>
+      <li>Digital Media Production and AI certificate</li><li>ChatGPT certificate</li><li>IBM Data Analytics certificate</li><li>B.Sc Computer Science with 80%</li>
+    </ul>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
+    <div class="cv">
+      <img src="resume.png" alt="One-page resume of Valmeehidasan G. The same details appear in the sections of this page.">
+      <div>
+        <p style="margin-bottom:18px">One page with my skills, projects, internships and education.</p>
+        <a class="btn" href="resume.pdf" download="Valmeehidasan-G-Resume.pdf" data-resume>Download resume</a>
+        <p class="hint" id="status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm looking for an entry-level UI/UX, digital media or non-tech role. Get in touch.</p>
+    <div class="reach">
+      <div>Email<br><a href="mailto:valmeehidasan94@gmail.com">valmeehidasan94@gmail.com</a><button class="copy" data-copy="valmeehidasan94@gmail.com">Copy email</button></div>
+      <div>Phone<br><a href="tel:+917094882181">+91 70948 82181</a><button class="copy" data-copy="+917094882181">Copy number</button></div>
+      <div>Location<br>Kallakurichi, Tamil Nadu</div>
+    </div>
+    <div class="actions" id="social"></div>
+    <footer>© 2026 Valmeehidasan G</footer>
+  </div>
+</section>
+</main>
+
+<script>
+/* Add your profile links here and buttons appear in Contact.
+   Example: { name: 'LinkedIn', url: 'https://www.linkedin.com/in/your-id' } */
+const socialLinks = [];
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+socialLinks.forEach(({ name, url }) => {
+  const a = Object.assign(document.createElement('a'), { className: 'btn alt', href: url, textContent: name, target: '_blank', rel: 'noopener' });
+  $('#social').append(a);
+});
+
+// Mobile menu
+const setMenu = (open) => { $('#nav').classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); };
+$('#menu').onclick = () => setMenu(!$('#nav').classList.contains('open'));
+$$('#nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+// Wireframe view
+$('#wire').onclick = (e) => e.currentTarget.setAttribute('aria-pressed', document.body.classList.toggle('wire'));
+
+// Highlight current section in the menu
+const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (en.isIntersecting) $$('#nav a').forEach((a) => a.classList.toggle('on', a.hash === '#' + en.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+$$('section').forEach((s) => spy.observe(s));
+
+// Skill filter
+$$('[data-f]').forEach((b) => b.onclick = () => {
+  $$('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  $$('#chips .chip').forEach((c) => c.classList.toggle('dim', b.dataset.f !== 'all' && c.dataset.g !== b.dataset.f));
+});
+
+// Draggable sticky notes
+$$('.note').forEach((note) => {
+  let x = 0, y = 0, start = null;
+  note.onpointerdown = (e) => { start = [e.clientX - x, e.clientY - y]; note.setPointerCapture(e.pointerId); };
+  note.onpointermove = (e) => {
+    if (!start) return;
+    x = e.clientX - start[0]; y = e.clientY - start[1];
+    note.style.translate = `${x}px ${y}px`;
+  };
+  note.onpointerup = note.onpointercancel = () => { start = null; };
+});
+
+// Copy buttons
+$$('[data-copy]').forEach((b) => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select the text to copy'; }
+});
+
+// Resume download: a normal link on any web host; inside a Claude artifact, use its download feature
+if (window.claude?.use) {
+  claude.use('downloads').then((downloads) => {
+    if (!downloads) return;
+    $$('[data-resume]').forEach((link) => link.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        const data = await (await fetch('resume.pdf')).blob();
+        await downloads.save({ filename: 'Valmeehidasan-G-Resume.pdf', data });
+      } catch { $('#status').textContent = 'The resume was not downloaded. Try the button again.'; }
+    }));
+  });
+}
+</script>
+</body>
+</html>
